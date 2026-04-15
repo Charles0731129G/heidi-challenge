@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* ===== Pathway Healthcare Theme ===== */
+@theme {
+  /* Primary - Trust Blue */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  /* Success - Confirmation Green */
+  --color-success-50: #f0fdf4;
+  --color-success-100: #dcfce7;
+  --color-success-200: #bbf7d0;
+  --color-success-300: #86efac;
+  --color-success-400: #4ade80;
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+  --color-success-700: #15803d;
+
+  /* Warning - Attention Amber */
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+
+  /* Urgent - Red */
+  --color-urgent-50: #fef2f2;
+  --color-urgent-100: #fee2e2;
+  --color-urgent-500: #ef4444;
+  --color-urgent-600: #dc2626;
+
+  /* Warm - for patient-facing pages */
+  --color-warm-50: #fefce8;
+  --color-warm-100: #fef9c3;
+  --color-warm-200: #fef08a;
+
+  /* Neutral */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+
+  /* Font sizes - Patient accessible */
+  --font-size-patient-sm: 1rem;
+  --font-size-patient-base: 1.125rem;
+  --font-size-patient-lg: 1.375rem;
+  --font-size-patient-xl: 1.625rem;
+  --font-size-patient-2xl: 2rem;
+
+  /* Spacing */
+  --spacing-safe-touch: 2.75rem; /* 44px minimum touch target */
+  --spacing-large-touch: 3.5rem; /* 56px for primary CTAs */
+}
+
+/* ===== Base styles ===== */
+@layer base {
+  body {
+    @apply bg-white text-slate-800 antialiased;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+  }
+
+  /* Focus visible for accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-500 rounded-sm;
+  }
+}
+
+/* ===== Utility classes ===== */
+@layer utilities {
+  /* Patient-facing page wrapper - centered, max-width for mobile */
+  .patient-container {
+    @apply max-w-md mx-auto px-5 py-6;
+  }
+
+  /* Practitioner dashboard wrapper */
+  .practitioner-container {
+    @apply max-w-6xl mx-auto px-6 py-6;
+  }
+
+  /* Large touch-friendly button */
+  .btn-patient {
+    @apply w-full py-4 px-6 text-lg font-semibold rounded-xl
+           bg-primary-600 text-white
+           hover:bg-primary-700 active:bg-primary-800
+           transition-colors duration-150
+           min-h-[3.5rem];
+  }
+
+  /* Status badge colors */
+  .badge-sent { @apply bg-blue-100 text-blue-700; }
+  .badge-viewed { @apply bg-amber-100 text-amber-700; }
+  .badge-booked { @apply bg-green-100 text-green-700; }
+  .badge-confirmed { @apply bg-green-200 text-green-800; }
+  .badge-completed { @apply bg-slate-100 text-slate-700; }
+  .badge-feedback { @apply bg-purple-100 text-purple-700; }
+}
+
+/* ===== Animations (respect reduced-motion preference) ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-in-up {
+    animation: fadeInUp 0.4s ease-out both;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out both;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out both;
+  }
+
+  /* Staggered children animation */
+  .stagger-children > * {
+    animation: fadeInUp 0.4s ease-out both;
+  }
+  .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+  .stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+  .stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+  .stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+  .stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+}
+
+/* Page transitions */
+@keyframes slideInFromRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter-right {
+    animation: slideInFromRight 0.3s ease-out both;
+  }
+  .page-fade-in {
+    animation: fadeIn 0.25s ease-out both;
+  }
+}
+
+/* iPhone mockup frame */
+.iphone-frame {
+  width: 390px;
+  height: 844px;
+  border-radius: 44px;
+  border: 8px solid #1e293b;
+  box-shadow: 0 25px 60px -12px rgba(0,0,0,0.25), inset 0 0 0 2px #334155;
+  overflow: hidden;
+  position: relative;
+  background: #f8fafc;
+}
+.iphone-frame::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 126px;
+  height: 34px;
+  background: #1e293b;
+  border-radius: 0 0 18px 18px;
+  z-index: 10;
+}
+.iphone-frame .patient-container {
+  max-width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  min-height: auto;
+}
+.iphone-scroll {
+  overflow-y: auto;
+  height: 100%;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.iphone-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Score ring animation */
+.score-ring-track {
+  transition: stroke-dashoffset 0.6s ease-out;
+}
+
+/* Funnel bar animation */
+.funnel-bar {
+  transition: width 0.8s ease-out;
+}
